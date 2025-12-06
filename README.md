@@ -67,6 +67,71 @@ The `estimate_data_size` tool provides accurate size estimates for geospatial da
 
 The server implements the [Model Context Protocol (MCP)](https://github.com/Model-Context-Protocol/MCP) for standardized communication.
 
+#### Claude Code (CLI)
+
+To integrate STAC MCP with [Claude Code](https://docs.anthropic.com/en/docs/claude-code), add the server configuration to your project's `.mcp.json` file:
+
+**Option 1: Using uvx (recommended)**
+
+Create or edit `.mcp.json` in your project root:
+
+```json
+{
+  "mcpServers": {
+    "stac": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/wayfinder-foundry/stac-mcp",
+        "stac-mcp"
+      ]
+    }
+  }
+}
+```
+
+**Option 2: Using pip install**
+
+First install the package:
+```bash
+pip install stac-mcp
+```
+
+Then add to `.mcp.json`:
+```json
+{
+  "mcpServers": {
+    "stac": {
+      "command": "stac-mcp"
+    }
+  }
+}
+```
+
+**Option 3: Using Docker/Podman**
+
+```json
+{
+  "mcpServers": {
+    "stac": {
+      "command": "docker",
+      "args": ["run", "--rm", "-i", "ghcr.io/wayfinder-foundry/stac-mcp:latest"]
+    }
+  }
+}
+```
+
+After adding the configuration, restart Claude Code or run `claude` in your project directory. The STAC tools will be automatically available. You can verify by asking Claude to search for satellite imagery or explore STAC catalogs.
+
+**Example prompts to try:**
+- "Search for Landsat imagery over San Francisco from January 2024"
+- "What collections are available in the Microsoft Planetary Computer?"
+- "Find Sentinel-2 data with less than 10% cloud cover for my area of interest"
+
+#### Claude Desktop
+
+For Claude Desktop, add the server configuration to your `claude_desktop_config.json`:
+
 ```json
 {
   "stac": {
@@ -76,7 +141,7 @@ The server implements the [Model Context Protocol (MCP)](https://github.com/Mode
       "git+https://github.com/wayfinder-foundry/stac-mcp",
       "stac-mcp"
     ],
-    "transport": "stdio",
+    "transport": "stdio"
   }
 }
 ```
